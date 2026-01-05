@@ -1,0 +1,700 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Lois Oju— Frontend Designer & Social Media Manager</title>
+
+<!-- Poppins -->
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+ <!-- Linking Font Awesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css" />
+
+<!-- Font Awesome -->
+<script src="https://kit.fontawesome.com/a2e0f1f7fd.js" crossorigin="anonymous"></script>
+
+<style>
+  :root{
+    --bg:#070607;
+    --card:#0f1113;
+    --muted:#9aa0a6;
+    --pink:#ff1493;
+    --pink-2:#ff66b3;
+    --accent: linear-gradient(90deg,var(--pink),#ff66cc);
+    --glass: rgba(255,255,255,0.03);
+    --max:1100px;
+  }
+  *{box-sizing:border-box}
+  html,body{height:100%}
+  body{
+    margin:0;
+    font-family:"Poppins",system-ui,-apple-system,Segoe UI,Roboto,"Helvetica Neue",Arial;
+    background:var(--bg);
+    color:#e6eef6;
+    -webkit-font-smoothing:antialiased;
+    -moz-osx-font-smoothing:grayscale;
+    line-height:1.5;
+  }
+
+  /* container */
+  .wrap{max-width:var(--max); margin:0 auto; padding:0 20px;}
+
+  /* header */
+  header{
+    position:sticky; top:0; z-index:1200; backdrop-filter:blur(8px);
+    background:linear-gradient(180deg, rgba(0,0,0,0.45), rgba(0,0,0,0.25));
+    border-bottom:1px solid rgba(255,20,147,0.06);
+  }
+  .nav-row{display:flex; align-items:center; justify-content:space-between; gap:12px; padding:12px 0;}
+  .brand{font-weight:700; color:var(--pink); font-size:1.05rem}
+  .brand span{color:#fff}
+  nav.desktop{display:flex; gap:12px; align-items:center}
+  nav.desktop a{color:#e6eef6; text-decoration:none; padding:8px 10px; border-radius:8px; font-weight:600}
+  nav.desktop a:hover{background:rgba(255,20,147,0.06); color:var(--pink-2)}
+  .cv{background:var(--pink); color:#fff; padding:8px 12px; border-radius:8px; text-decoration:none; font-weight:700}
+
+  .hamburger{display:none; background:transparent; border:none; color:#fff; font-size:20px; cursor:pointer}
+
+  /* hero */
+  #hero{padding:60px 0 36px}
+  .hero-card{
+    display:grid; grid-template-columns: 220px 1fr; gap:28px; align-items:center;
+    background: linear-gradient(180deg, rgba(255,20,147,0.03), rgba(0,0,0,0.03));
+    border-radius:16px; padding:28px; box-shadow:0 12px 40px rgba(0,0,0,0.6);
+    border:1px solid rgba(255,20,147,0.04);
+  }
+  .profile{
+    width:220px; height:220px; border-radius:50%; overflow:hidden; flex-shrink:0;
+    border:6px solid rgba(255,255,255,0.03); box-shadow:0 14px 40px rgba(255,20,147,0.06);
+    display:flex; align-items:center; justify-content:center; background:#111;
+  }
+  .profile img{width:100%; height:100%; object-fit:cover; display:block;}
+
+  .hero-body h1{font-size:2.05rem; margin:0; color:#fff}
+  .hero-body h1 .name{color:var(--pink); text-shadow:0 6px 24px rgba(255,20,147,0.06)}
+  .hero-body p.lead{color:var(--muted); margin:10px 0 16px; max-width:840px}
+  .hero-actions{display:flex; gap:12px; align-items:center; flex-wrap:wrap}
+  .btn-primary{background:var(--pink); color:#fff; padding:10px 16px; border-radius:10px; text-decoration:none; font-weight:700}
+  .btn-ghost{background:transparent; color:#e6eef6; border:1px solid rgba(255,255,255,0.04); padding:10px 14px; border-radius:10px}
+  .hero-socials{display:flex; gap:10px; margin-top:12px}
+  .hero-socials a{width:44px; height:44px; display:inline-flex; align-items:center; justify-content:center; border-radius:10px; background:var(--glass); color:var(--pink-2); text-decoration:none; font-size:18px}
+  .hero-socials a:hover{transform:translateY(-4px); transition:all .18s ease}
+
+  /* sections */
+  section{padding:48px 0}
+  .section-head{display:flex; align-items:end; justify-content:space-between; gap:16px; margin-bottom:22px}
+  .section-title{font-size:1.2rem; color:var(--pink-2); margin:0; font-weight:700}
+  .section-sub{color:var(--muted); font-size:0.95rem}
+
+  /* skills: linear animated bars */
+  .skills-grid{max-width:760px; margin:0 auto; display:flex; flex-direction:column; gap:14px}
+  .skill-row{display:flex; gap:12px; align-items:center}
+  .skill-name{width:180px; color:#fff; font-weight:600}
+  .progress{flex:1; background:rgba(255,255,255,0.03); height:14px; border-radius:10px; overflow:hidden; box-shadow:inset 0 -3px 8px rgba(0,0,0,0.5)}
+  .bar{width:0;height:100%; background:linear-gradient(90deg,var(--pink),#ff7fbf); border-radius:10px; transition:width 1200ms cubic-bezier(.2,.9,.3,1)}
+  .skill-percent{width:64px; text-align:right; color:var(--muted); font-weight:600}
+
+  /* projects */
+  .projects-grid{display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:18px}
+  .project-card{background:var(--card); border-radius:12px; overflow:hidden; border:1px solid rgba(255,255,255,0.03); box-shadow:0 12px 36px rgba(0,0,0,0.6)}
+  .project-card img{width:100%; height:180px; object-fit:cover; display:block}
+  .project-body{padding:14px}
+  .project-body h4{margin:0 0 8px; color:var(--pink-2)}
+  .project-body p{margin:0; color:var(--muted)}
+  .leo{background: #ff1493; color: #e6eef6; border-radius: 10px;padding: 20px;font-family: poppins;}
+
+  /* videos - responsive embeds */
+  .videos-grid{display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:14px}
+  .video-frame{width:100%; aspect-ratio:16/9; border-radius:10px; overflow:hidden; border:1px solid rgba(255,255,255,0.03)}
+  .video-frame iframe{width:100%; height:100%; border:0}
+
+  /* blog */
+  .blog-grid{display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:16px}
+  .blog-card{background:var(--card); border-radius:12px; overflow:hidden; display:flex; flex-direction:column}
+  .blog-card img{width:100%; height:160px; object-fit:cover}
+  .blog-body{padding:12px; flex:1}
+  .blog-body h4{margin:0 0 8px; color:var(--pink-2)}
+  .blog-body p{margin:0; color:var(--muted)}
+
+  /* testimonials slider (basic) */
+  .testimonials{max-width:880px; margin:0 auto}
+  .test-wrap{position:relative; overflow:hidden; border-radius:12px; background:linear-gradient(180deg, rgba(255,20,147,0.02), rgba(0,0,0,0.02)); padding:18px}
+  .test-list{display:flex; gap:18px; transition:transform .5s cubic-bezier(.2,.9,.2,1)}
+  .test-card{min-width:280px; background:var(--card); padding:14px; border-radius:10px; color:#fff; box-shadow:0 10px 30px rgba(0,0,0,0.6)}
+  .test-card p{color:var(--muted); margin:0 0 8px}
+  .test-controls{display:flex; gap:8px; justify-content:center; margin-top:12px}
+  .icon-btn{background:transparent; border:1px solid rgba(255,255,255,0.04); color:var(--pink-2); padding:8px 10px; border-radius:8px; cursor:pointer}
+
+  /* contact */
+  .contact-grid{display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:12px}
+  .contact-card{background:var(--card); padding:14px; border-radius:10px}
+  .contact-card a{color:var(--pink-2); text-decoration:none}
+
+  /* footer */
+  footer{padding:22px 0; text-align:center; color:var(--muted)}
+
+  /* call + back to top */
+  #callBtn,#backToTop{position:fixed; width:52px; height:52px; border-radius:50%; border:none; background:linear-gradient(180deg,var(--pink),#ff66cc); color:#fff; box-shadow:0 14px 40px rgba(255,20,147,0.12); cursor:pointer; font-size:18px; display:none; align-items:center; justify-content:center; z-index:1400}
+  #callBtn{left:18px; bottom:20px}
+  #backToTop{right:18px; bottom:20px}
+
+  /* reveal helper */
+  .reveal{opacity:0; transform:translateY(18px); transition:opacity .7s ease, transform .7s ease}
+  .reveal.visible{opacity:1; transform:none}
+
+  /* responsive */
+  @media (max-width:900px){
+    .hero-card{grid-template-columns:160px 1fr}
+    .profile{width:160px; height:160px}
+  }
+  @media (max-width:680px){
+    nav.desktop{display:none}
+    .hamburger{display:inline-block}
+    .hero-card{grid-template-columns:1fr; text-align:center}
+    .hero-body{order:2}
+    .hero-actions{justify-content:center}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav-row">
+    <div class="brand">Lois<span>Oju</span></div>
+
+    <nav class="desktop" aria-label="Main nav">
+      <a href="#hero">Home</a>
+      <a href="#skills">Skills</a>
+      <a href="#projects">Projects</a>
+      <a href="#videos">Videos</a>
+      <a href="#blog">Blog</a>
+      <a href="#testimonials">Testimonials</a>
+      <a href="#contact">Contact</a>
+      <a class="cv" href="cv.pdf" download>Download CV</a>
+    </nav>
+
+    <button class="hamburger" id="hamburger" aria-label="Open menu"><i class="fas fa-bars"></i></button>
+
+    <!-- mobile nav -->
+    <div id="mobileNav" style="display:none; position:absolute; right:20px; top:64px; background:var(--card); border-radius:10px; overflow:hidden; box-shadow:0 12px 40px rgba(0,0,0,0.6);">
+      <a href="#hero" style="display:block;padding:12px 16px;color:#fff;text-decoration:none">Home</a>
+      <a href="#skills" style="display:block;padding:12px 16px;color:#fff;text-decoration:none">Skills</a>
+      <a href="#projects" style="display:block;padding:12px 16px;color:#fff;text-decoration:none">Projects</a>
+      <a href="#videos" style="display:block;padding:12px 16px;color:#fff;text-decoration:none">Videos</a>
+      <a href="#blog" style="display:block;padding:12px 16px;color:#fff;text-decoration:none">Blog</a>
+      <a href="#testimonials" style="display:block;padding:12px 16px;color:#fff;text-decoration:none">Testimonials</a>
+      <a href="#contact" style="display:block;padding:12px 16px;color:#fff;text-decoration:none">Contact</a>
+      <a href="Curriculum Vitae (3).pdf" download style="display:block;padding:12px 16px;color:var(--pink);font-weight:700;text-decoration:none">Download CV</a>
+    </div>
+  </div>
+</header>
+
+<main class="wrap" style="padding-top:10px">
+
+  <!-- HERO -->
+  <section id="hero" class="reveal">
+    <div class="hero-card">
+      <div class="profile">
+        <img src="images\image 50.png" alt="profile-pic">
+      </div>
+
+      <div class="hero-body">
+        <h1>Hi, I’m <span class="name">Lois Oju</span></h1>
+        <p class="lead">Frontend Designer & Social Media Manager — <strong>5 years</strong> social media • <strong>3 years</strong> frontend development. I build clean, conversion-focused interfaces and growth campaigns.</p>
+
+        <div class="hero-actions">
+          <a class="btn-primary" href="\Curriculum Vitae (3).pdf" download>Download CV</a>
+          <a class="btn-ghost" href="#contact">Hire / Contact</a>
+        </div>
+
+        <div class="hero-socials" aria-label="social links">
+          <a href="https://facebook.com/" title="Facebook" target="_blank" rel="noopener"> <i class="fa-brands fa-facebook"></i></a>
+                                              <a href="https://instagram.com/" title="Instagram" target="_blank" rel="noopener"><i class="fa-brands fa-square-whatsapp"></i></a>
+          <a href="https://linkedin.com/" title="LinkedIn" target="_blank" rel="noopener"><i class="fa-brands fa-square-instagram"></i></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SKILLS -->
+  <section id="skills" class="reveal">
+    <div class="section-head">
+      <h3 class="section-title">Skills</h3>
+      <div class="section-sub">Linear progress animations — animated when they enter the viewport</div>
+    </div>
+
+    <div class="skills-grid" aria-hidden="false">
+      <div class="skill-row">
+        <div class="skill-name">HTML</div>
+        <div class="progress"><div class="bar" data-skill="92%"></div></div>
+        <div class="skill-percent">92%</div>
+      </div>
+
+      <div class="skill-row">
+        <div class="skill-name">CSS</div>
+        <div class="progress"><div class="bar" data-skill="88%"></div></div>
+        <div class="skill-percent">88%</div>
+      </div>
+
+      <div class="skill-row">
+        <div class="skill-name">JavaScript</div>
+        <div class="progress"><div class="bar" data-skill="78%"></div></div>
+        <div class="skill-percent">78%</div>
+      </div>
+
+      <div class="skill-row">
+        <div class="skill-name">Social Strategy</div>
+        <div class="progress"><div class="bar" data-skill="95%"></div></div>
+        <div class="skill-percent">95%</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROJECTS -->
+  <section id="projects" class="reveal">
+    <div class="section-head">
+       <h3 class="section-title">PROJECTS</h3>
+      <div class="section-sub">A tip of the iceberg---Some of the jobs I have done.  </div>
+    </div>
+   
+      
+
+    <div class="projects-grid">
+      <article class="project-card">
+        <img src="images\Screenshot 2025-12-06 192740.png" alt="Consultation Agency">
+        <div class="project-body">
+          <h4>Education Consultation Agency</h4>
+          <p>Partnered with Universities in China, a China and Nigerian collaboration Check out BreAfric’s sleek new website – designed for students like you!”
+
+“Experience BreAfric like never before – explore our redesigned website today!”
+
+“We’ve revamped our online presence! Click to see BreAfric’s updated website design.”Check out this webdesign by clicking on the button below.</p>
+           <a ref=""><button class="leo">click link</button></a>
+        </div>
+      </article>
+
+      <article class="project-card">
+        <img src="images\Screenshot 2025-12-18 211550.png" alt="e-com site">
+        <div class="project-body">
+          <h4>e-com site</h4>
+          <p>A beautiful, simple minimalistic e commerce site page for t-shirts.Desgined this for a new brand and it turned out perfectly.
+            Our funnels are the best.You can take a look at the modern website, the aesthethics and all its functionalities. Click the button below to check it out.          </p>
+           <a ref=""><button class="leo">click link</button></a>
+        </div>
+      </article>
+ <article class="project-card">
+        <img src="images\Screenshot 2025-12-18 211449.png"alt="Social Media carousels, themes & graphics">
+       
+        <div class="project-body">
+          <h4>Landing Page</h4>
+          
+          <p>When asked to create an aesthethic landing page to showcase body lotions, i opted for simple, minimalistic with light colours 
+          Which where her brand colors. We brought the brand to life through this landing page.
+        Click the link below to check this site out!</p>
+          <a ref=""><button class="leo">click link</button></a> 
+        </div>
+      </article>
+
+
+  
+
+      <article class="project-card">
+        <img src="images\retouch_2025120817151288.jpg"alt=" Social media carousel">
+        <div class="project-body">
+          <h4>Secure-Ops UK</h4>
+          
+          <p>Managing this brand online was really insightful. I worked closely with the alogrithym,
+            embraced a whole new culture. It was an absoulutely amazing experience for me. I did some social 
+            media designs, you can check them out by clicking the link below.
+          </p>
+          <iframe 
+  src="https://drive.google.com/embeddedfolderview?id=1gukAVVfAAbMhz8r50z2fwoJ9ryuI2VdK#grid"
+  style="width:100%; height:600px; border:0;">
+</iframe>
+        </div>
+      
+      </article>
+      <article class="project-card">
+        <img src="images\Screenshot_20231005-022431_1 (1).jpg" alt="Social media carousel">
+        <div class="project-body">
+          <h4>Lavish Natural</h4>
+          
+          <p>I loved this project because it was mainly product based.
+            I did some 3d animations, and it worked. My client was able to showcase her Product showcase, product packaging and product designs 
+          We stayed true to the brands colors, brands voice and image. We wanted to give classy, urban and rich
+        Check out the social media designs by clicking the button below.</p>
+        
+        </div>
+        <iframe 
+  src="https://drive.google.com/embeddedfolderview?id=1EvWrFVMWwI_JrPFMOIwUonCi2RxiH2MM#grid"
+  style="width:100%; height:600px; border:0;">
+</iframe>
+      </article>
+   
+      <article class="project-card">
+        <img src="images\retouch_2025090720014607.jpg" alt="Social media carousel">
+        <div class="project-body">
+          <h4>MC-lighting</h4>
+          
+          <p>Products design, ads campaign .
+           we did a campaign for this brand ran ads, did social media designs. It was a new territory 
+           because I had to work with electrical appliances and learnt new work and also new scope.
+           
+          </p>
+     <iframe 
+  src="https://drive.google.com/embeddedfolderview?id=1o-_vljtid3s85VXgn8qs47D8JfEYUWAG#grid"
+  style="width:100%; height:600px; border:0;">
+</iframe> click link
+
+    
+        </div>
+      </article>
+
+    
+       <article class="project-card">
+        <img src="images\images2.jpeg.jpeg" alt="Graphic designs and campaign">
+        <div class="project-body">
+          <h4>Random Designs</h4>
+          
+          <p>graphic design for different companies at different times, this are just designs, for conferences, shows, birthday flyers
+            Its birthday flyers, concerts .
+          </p>
+           <iframe 
+    src="https://drive.google.com/embeddedfolderview?id=1gw86zwotwy4k0d2dmuphGhZhgBLLXvyV#grid"
+   style="width:100%; height:600px; border:0;" >
+  </iframe>
+
+
+      </article>
+
+       <article class="project-card">
+        <img src="images\final.jpeg" alt="Social Media Marketing Plan">
+        <div class="project-body">
+          <h4>Sales Copy, Social media marketing plan and execution, ads receipts</h4>
+          
+          <p>Creative social campaigns with A/B tested creatives and measurable uplift in 
+            CTR & conversions.
+
+          </p>
+        <iframe 
+  src="https://drive.google.com/embeddedfolderview?id=1y14HdZf9KKaXxr66rchfLAikgOeS9zRl#grid"
+  style="width:100%; height:600px; border:0;">
+</iframe>
+
+        </div>
+      </article>
+      
+       <article class="project-card">
+        <img src="images\images.jpeg.jpeg" alt="ads receipt">
+        <div class="project-body">
+          <h4>Receipts from sales campaign I have done. The conversions and the sales made by the company.
+            The social media strategy. </h4>
+          
+          <p>Receipt from sales, KPIs, ROIs  </p>
+          <iframe 
+    src="https://drive.google.com/embeddedfolderview?id=1TT9a84ahpJnRnICyo2zGBZqHYB6tOXh-#grid"
+   style="width:100%; height:600px; border:0;" >
+  </iframe>
+ 
+        
+        </div>
+      </article>
+         
+    </div>
+  </section>
+  <!-- PROJECTS -->
+  <section id="projects" class="reveal">
+    <div class="section-head">
+       <h3 class="section-title">PRICES</h3>
+      <div class="section-sub">My pricing list </div>
+    </div>
+   
+      
+
+    <div class="projects-grid">
+      <article class="project-card">
+        <img src="images\retouch_2026010516174894.jpg" alt="Consultation Agency">
+        <div class="project-body">
+          <h4>FULL PREMIUM PACKAGE</h4>
+          
+<button class="leo"> <a href="https://wa.me/2347013818911" target="_blank"></a>NGN250,000</button></a>
+        </div>
+      </article>
+
+      <article class="project-card">
+        <img src="images\retouch_2026010515282258.jpg" alt="e-com site">
+        <div class="project-body">
+          <h4>SILVER PACKAGE</h4>
+          
+           <button class="leo"> <a href="https://wa.me/2347013818911" target="_blank"></a>NGN150,000</button></a>
+        </div>
+      </article>
+ <article class="project-card">
+        <img src="images\retouch_2026010515302958.jpg"alt="Social Media carousels, themes & graphics">
+       
+        <div class="project-body">
+          <h4>BRONZE PACKAGE</h4>
+          
+     
+        <button class="leo"> <a href="https://wa.me/2347013818911" target="_blank"></a>NGN 80,000</button></a> 
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- VIDEOS -->
+  <section id="videos" class="reveal">
+    <div class="section-head">
+      <h3 class="section-title">YouTube — Showcase</h3>
+      <div class="section-sub">Introduction to Lois Oju</div>
+    </div>
+
+    <div class="videos-grid">
+      <div class="video-frame">
+        <iframe
+  width="360"
+  height="640"
+  src="https://www.youtube.com/embed/W86-1OiXNuE"
+  title="YouTube Shorts video"
+  frameborder="0"
+  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+  allowfullscreen>
+</iframe>
+
+      </div>
+      <div class="video-frame">
+       <iframe width="360" height="640"
+    src="https://www.youtube.com/embed/D6PcuvRs6_8"
+    title="YouTube Short"
+    frameborder="0"
+    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+    allowfullscreen>
+</iframe>
+      </div>
+    </div>
+  </section>
+
+  <!-- BLOG -->
+  <section id="blog" class="reveal">
+    <div class="section-head">
+      <h3 class="section-title">Blog</h3>
+      <div class="section-sub">Articles, tips and case studies</div>
+    </div>
+
+    <div class="blog-grid" id="blogGrid">
+      <!-- JS will insert blog cards -->
+    </div>
+  </section>
+
+  <!-- TESTIMONIALS -->
+  <section id="testimonials" class="reveal">
+    <div class="section-head">
+      <h3 class="section-title">Testimonials</h3>
+      <div class="section-sub">What clients & colleagues say</div>
+    </div>
+
+    <div class="testimonials">
+      <div class="test-wrap" id="testWrap">
+        <div class="test-list" id="testList">
+          <div class="test-card">
+            <p>"Lois doubled our engagement in 8 weeks with better creative and cadence."</p>
+            <strong>- Ada, Marketing Lead</strong>
+          </div>
+          <div class="test-card">
+            <p>"The mini site Lois built is blazing-fast and looks beautiful on mobile."</p>
+            <strong>- David, Founder</strong>
+          </div>
+          <div class="test-card">
+            <p>"Professional, clear and creative — great collaborator."</p>
+            <strong>- Tolu, Brand Manager</strong>
+          </div>
+        </div>
+      </div>
+      <div class="test-controls" style="margin-top:12px">
+        <button class="icon-btn" id="testPrev">←</button>
+        <button class="icon-btn" id="testNext">→</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact" class="reveal">
+    <div class="section-head">
+      <h3 class="section-title">Contact</h3>
+      <div class="section-sub">Address, socials and quick links</div>
+    </div>
+
+    <div class="contact-grid">
+      <div class="contact-card">
+        <h4 style="color:var(--pink-2)">Location</h4>
+        <p class="muted">Abuja, Nigeria</p>
+
+        <h4 style="color:var(--pink-2); margin-top:10px">Email</h4>
+        <p><a href="mailto:lois.oju@gmail.com">lois.oju@gmail.com</a></p>
+
+        <h4 style="color:var(--pink-2); margin-top:10px">Phone</h4>
+        <p class="muted">+234 70 1381 8911</p>
+      </div>
+
+      <div class="contact-card">
+        <h4 style="color:var(--pink-2)">Social</h4>
+        <p class="muted">Follow & DM</p>
+        <div style="display:flex; gap:8px; margin-top:8px; flex-wrap:wrap">
+          <a class="btn-ghost" href="https://facebook.com/" target="_blank">Facebook</a>
+          <a class="btn-ghost" href="https://instagram.com/" target="_blank">Instagram</a>
+          <a class="btn-ghost" href="https://linkedin.com/" target="_blank">LinkedIn</a>
+        </div>
+      </div>
+
+      <div class="contact-card">
+        <h4 style="color:var(--pink-2)">Quick Links</h4>
+        <a href="cv.pdf" download class="btn-ghost" style="display:inline-block; margin-top:8px">Download CV</a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="wrap">
+  <div style="border-top:1px solid rgba(255,20,147,0.04); padding:18px 0; margin-top:18px; text-align:center; color:var(--muted)">
+    © <strong>Lois Oju Designs</strong> • Frontend & Social • Built with love
+  </div>
+</footer>
+
+<!-- CALL & BACK -->
+<button id="callBtn" title="Call me"><i class="fas fa-phone"></i></button>
+<button id="backToTop" title="Back to top"><i class="fas fa-arrow-up"></i></button>
+
+<!-- BLOG MODAL -->
+<div id="blogModal" style="display:none; position:fixed; inset:0; background:rgba(2,6,23,0.7); align-items:center; justify-content:center; z-index:1600; padding:18px">
+  <div style="width:100%; max-width:920px; background:var(--card); border-radius:12px; overflow:hidden;">
+    <div style="display:grid; grid-template-columns:1fr 1fr; gap:0;">
+      <img id="modalImg" src="" alt="" style="width:100%; height:100%; object-fit:cover;">
+      <div style="padding:18px;">
+        <button id="modalClose" style="float:right; background:transparent; border:none; color:var(--pink-2); font-size:20px; cursor:pointer">&times;</button>
+        <h3 id="modalTitle" style="color:var(--pink-2)"></h3>
+        <p id="modalText" style="color:var(--muted); white-space:pre-line"></p>
+        <div style="display:flex; gap:8px; margin-top:16px">
+          <button id="modalPrev" class="btn-ghost">Prev</button>
+          <button id="modalNext" class="btn-primary">Next</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+/* ---------- Mobile nav ---------- */
+const hamburger = document.getElementById('hamburger');
+const mobileNav = document.getElementById('mobileNav');
+hamburger?.addEventListener('click', () => {
+  mobileNav.style.display = mobileNav.style.display === 'block' ? 'none' : 'block';
+});
+
+/* ---------- IntersectionObserver for reveal & skill bars ---------- */
+const io = new IntersectionObserver((entries, obs) => {
+  entries.forEach(entry => {
+    if(entry.isIntersecting){
+      entry.target.classList.add('visible');
+      // skill bars
+      if(entry.target.querySelectorAll){
+        const bars = entry.target.querySelectorAll('.bar');
+        bars.forEach(b => {
+          const val = b.dataset.skill || '70%';
+          // small timeout for nicer stagger
+          setTimeout(()=> b.style.width = val, 120);
+        });
+      }
+      obs.unobserve(entry.target);
+    }
+  });
+},{root:null, rootMargin:'0px 0px -12% 0px', threshold:0.12});
+
+/* observe sections and other revealables */
+document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+document.querySelectorAll('.skills-grid').forEach(el => io.observe(el));
+document.querySelectorAll('.projects-grid, .videos-grid, .blog-grid, .testimonials, .contact-grid').forEach(el => io.observe(el));
+
+/* ---------- Back to top & Call button ---------- */
+const back = document.getElementById('backToTop');
+const callBtn = document.getElementById('callBtn');
+window.addEventListener('scroll', () => {
+  back.style.display = window.scrollY > 300 ? 'flex' : 'none';
+  callBtn.style.display = window.scrollY > 300 ? 'flex' : 'none';
+});
+back.addEventListener('click', ()=> window.scrollTo({top:0, behavior:'smooth'}));
+callBtn.addEventListener('click', ()=> {
+  // mobile: use tel link, fallback alert for desktop
+  const tel = '+2347013818911';
+  if(/Mobi|Android/i.test(navigator.userAgent)){
+    window.location.href = 'tel:' + tel;
+  } else {
+    alert('Call me at: ' + tel);
+  }
+});
+
+/* ---------- Blog data & modal ---------- */
+const BLOGS = [
+  { title: "Learning UI & UX Upgraded my Creativity as a Brand Manager", img:"images/image 1.jpg", body: "I did not start out wanting to be a designer.I stepped into the digital space as a brand manager — focused on messaging, storytelling, audience connection, and growth. My world revolved around what brands say and how people feel when they encounter them.UX (User Experience) was the real turning point.UX taught me to stop asking, What do I want to say?and start asking,What does the user need to feel and do?I learned to think in journey.Learning UI and UX didnt replace my creativity , it expanded it.I became more intentional with, campaign ideas, content structures ,landing pages ,Social media funnels ,Storytelling that leads somewhere.I stopped creating for aesthetics alone and started creating for impact."},
+ { title: "Social Media in 2025: Watching Tech Move Faster Than We Can Blink", img:"images/image 2.jpg" , body:"There was a time when mastering one platform felt enough. You learned the algorithm, understood content formats, got comfortable with a few tools — and you were set." },
+  { title: "From Concept to Code: My Journey Into the World of Web Design", img: "images/image 50.png", body: "As a brand manager, I was always involved at the concept stage. I understood the audience, the brand voice, the emotion we wanted to evoke. But when it came time to build the website, something felt unfinished.The designs looked good.The content sounded right.Yet the results didn’t always follow.That curiosity turned into a question I couldn’t ignore anymore:Suddenly, creativity met structure. Ideas had to be translated into layouts. Stories had to fit into grids. Emotions had to live inside pixels, spacing, and hierarchyI learned that code isn’t cold — it’s expressive Every line of code became a brushstroke. Every layout choice became a decision that shaped how users feltDesigning landing pages taught me discipline. There’s no room for clutter. Every element must earn its place And when it works.You feel it immediately — in clicks, messages, bookings, and sales.And that’s the part of this journey that still excites me every single time I open my editor"}
+];
+// populate blog grid
+const blogGrid = document.getElementById('blogGrid');
+BLOGS.forEach((b,i) => {
+  const card = document.createElement('article');
+  card.className = 'blog-card reveal';
+  card.innerHTML = `<img src="${b.img}" alt="${b.title}"><div class="blog-body"><h4>${b.title}</h4><p>${b.body.substring(0,110)}…</p></div>`;
+  card.addEventListener('click', ()=> openModal(i));
+  blogGrid.appendChild(card);
+  io.observe(card); // reveal each card
+});
+
+// modal logic
+const modal = document.getElementById('blogModal');
+const modalImg = document.getElementById('modalImg');
+const modalTitle = document.getElementById('modalTitle');
+const modalText = document.getElementById('modalText');
+const modalClose = document.getElementById('modalClose');
+const modalPrev = document.getElementById('modalPrev');
+const modalNext = document.getElementById('modalNext');
+let current = 0;
+function openModal(i){ current = i; renderModal(); modal.style.display='flex'; document.body.style.overflow='hidden'; }
+function closeModal(){ modal.style.display='none'; document.body.style.overflow=''; }
+function renderModal(){
+  const p = BLOGS[current];
+  modalImg.src = p.img;
+  modalTitle.textContent = p.title;
+  modalText.textContent = p.body;
+}
+modalClose.addEventListener('click', closeModal);
+modalPrev.addEventListener('click', ()=> { current = (current-1+BLOGS.length)%BLOGS.length; renderModal(); });
+modalNext.addEventListener('click', ()=> { current = (current+1)%BLOGS.length; renderModal(); });
+modal.addEventListener('click', (e)=> { if(e.target === modal) closeModal(); });
+document.addEventListener('keydown', (e)=> { if(modal.style.display==='flex'){ if(e.key==='Escape') closeModal(); if(e.key==='ArrowRight') modalNext.click(); if(e.key==='ArrowLeft') modalPrev.click(); } });
+
+/* ---------- Testimonials slider (simple) ---------- */
+const testList = document.getElementById('testList');
+const testPrev = document.getElementById('testPrev');
+const testNext = document.getElementById('testNext');
+let tIndex = 0;
+function showTest(i){
+  const w = testList.children[0].offsetWidth + 18; // width + gap
+  testList.style.transform = `translateX(${-(i*w)}px)`;
+}
+testPrev.addEventListener('click', ()=> { tIndex = (tIndex-1 + testList.children.length)%testList.children.length; showTest(tIndex); });
+testNext.addEventListener('click', ()=> { tIndex = (tIndex+1)%testList.children.length; showTest(tIndex); });
+// auto-advance
+setInterval(()=> { tIndex = (tIndex+1)%testList.children.length; showTest(tIndex); }, 5000);
+
+/* ---------- ensure responsive resize recalculates width for testimonials ---------- */
+window.addEventListener('resize', ()=> showTest(tIndex));
+
+/* ---------- ensure mobile nav links close nav when clicked ---------- */
+document.querySelectorAll('#mobileNav a').forEach(a => a.addEventListener('click', ()=> mobileNav.style.display='none'));
+</script>
+</body>
+</html>
+
+
